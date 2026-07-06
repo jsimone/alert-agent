@@ -1,0 +1,34 @@
+{
+  "name": "alert-agent",
+  "version": "0.1.0",
+  "description": "Scheduled datasource polling with agent-based diff analysis and summarization",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "pull": "tsx src/cli/index.ts pull",
+    "analyze": "tsx src/cli/index.ts analyze",
+    "pull-and-analyze": "tsx src/cli/index.ts pull-and-analyze",
+    "summarize": "tsx src/cli/index.ts summarize",
+    "send-reports": "tsx src/cli/index.ts send-reports"
+  },
+  "dependencies": {
+    "@cline/sdk": "0.0.56",
+    "dotenv": "^16.4.5",
+    "node-html-parser": "^7.0.1",
+    "nodemailer": "^6.9.16",
+    "rss-parser": "^3.13.0",
+    "turndown": "^7.2.0",
+    "undici": "^7.28.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/turndown": "^5.0.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

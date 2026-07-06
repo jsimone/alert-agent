@@ -1,0 +1,12 @@
+# alert-agent example crontab — adjust the repo path, then: crontab crontab.example
+# Requires: node >= 22 on PATH, .env populated in the repo root.
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# Every 2 hours: pull all datasources, then run the diff-analysis agent
+0 */2 * * *   cd /home/user/alert-agent && npm run --silent pull-and-analyze >> logs/cron.log 2>&1
+
+# Twice daily: summary agent decides whether anything merits a report...
+30 7,19 * * * cd /home/user/alert-agent && npm run --silent summarize >> logs/cron.log 2>&1
+
+# ...and any new report is emailed 15 minutes later
+45 7,19 * * * cd /home/user/alert-agent && npm run --silent send-reports >> logs/cron.log 2>&1
